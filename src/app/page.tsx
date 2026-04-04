@@ -271,7 +271,7 @@ function FAQ() {
   const faqs = [
     { q: "¿Cuánto demora la revisión?", a: "La inspección completa toma aproximadamente 60 a 90 minutos, dependiendo del vehículo y de los detalles a evaluar." },
     { q: "¿Revisan motos o camionetas grandes?", a: "El servicio está orientado principalmente a autos y camionetas de uso particular (pick-ups). Consultanos específicamente por tu modelo para confirmar." },
-    { q: "¿Me entregan algún certificado?", a: "Te proveemos un informe verbal detallado en el momento, acompañado del reporte que genera nuestro equipo de diagnóstico electrónico para que tengas constancia del resultado." },
+    { q: "¿Me entregan algún certificado?", a: "Te proveemos un informe en formato PDF detallado en el momento, acompañado del reporte que genera nuestro equipo de diagnóstico electrónico para que tengas constancia del resultado." },
   ];
 
   return (
