@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# G-Sid Auto Check Website
 
-## Getting Started
+Sitio web oficial de **G-Sid Auto Check**, empresa de inspección precompra de vehículos usados en Entre Ríos (San Benito, Paraná, Oro Verde, Colonia Avellaneda).
 
-First, run the development server:
+## 🚀 Tecnologías
+
+- [Next.js](https://nextjs.org/) (App Router)
+- [React](https://reactjs.org/)
+- [Tailwind CSS](https://tailwindcss.com/)
+- [Lucide React](https://lucide.dev/icons/) para íconografía.
+
+## 🛠 Instalación y Desarrollo Local
+
+1. Asegúrate de tener Node.js instalado.
+2. Clona el repositorio e instala las dependencias:
+
+```bash
+npm install
+```
+
+3. Inicia el ambiente de desarrollo:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+El proyecto estará disponible en `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## ⚙️ Configuración (Importante antes de Desplegar)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Antes de hacer el deploy a producción, asegúrate de reemplazar los siguientes marcadores en el archivo `src/app/page.tsx`:
+- `YOUR_WHATSAPP_URL`: Por el enlace de API de WhatsApp (ej: `https://wa.me/num`).
+- `YOUR_FACEBOOK_URL`: Por el enlace oficial a la fanpage en Facebook.
+- `YOUR_EMAIL_HERE`: Por el correo electrónico comercial contratado en el hosting.
+- `YOUR_GOOGLE_MAPS_URL`: Por la URL compartida de Google Maps del negocio.
 
-## Learn More
+Adicionalmente, se deben reemplazar las URLs en `src/app/sitemap.ts` y `src/app/robots.ts` en caso de que el dominio público difiera de `gsidautocheck.com`.
 
-To learn more about Next.js, take a look at the following resources:
+## 📦 Build para Producción y Deploy
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Para generar la aplicación optimizada corre:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run build
+npm run start
+```
 
-## Deploy on Vercel
+### Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Este proyecto se puede desplegar directamente con [Vercel](https://vercel.com/) de manera muy sencilla subiendo el código a GitHub y vinculándolo con la cuenta de Vercel. Automáticamente soportará SSR y Optimización de Imágenes.
