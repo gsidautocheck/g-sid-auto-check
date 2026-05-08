@@ -10,7 +10,9 @@ import {
   Car,
   ChevronDown,
   Navigation,
-  Clock
+  Clock,
+  Star,
+  ExternalLink
 } from "lucide-react";
 
 const FacebookIcon = ({ className = "w-5 h-5" }) => (
@@ -26,6 +28,7 @@ export default function Home() {
       <Benefits />
       <Checklist />
       <About />
+      <Testimonials />
       <Pricing />
       <HowItWorks />
       <FAQ />
@@ -194,6 +197,100 @@ function About() {
               </p>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Testimonials() {
+  const reviews = [
+    {
+      name: "Willy Baroni",
+      platform: "Google Maps",
+      rating: 5,
+      text: "Excelente atención, amabilidad, predisposición y profesionalismo. Impecable el informe que se entrega una vez peritado el vehículo. Muy recomendable.",
+      date: "Hace 1 mes"
+    },
+    {
+      name: "Agustin Ramos",
+      platform: "Facebook",
+      rating: 5,
+      text: "Muy buen servicio, Leandro es muy atento y el informe es súper completo. Me sirvió mucho para decidir la compra del auto.",
+      date: "Hace 2 meses"
+    },
+    {
+      name: "Damián Fontana",
+      platform: "WhatsApp",
+      rating: 5,
+      text: "Excelente servicio. Me revisaron un auto en Paraná mientras yo estaba en otra ciudad. Súper confiable y detallista.",
+      date: "Hace 3 meses"
+    }
+  ];
+
+  return (
+    <section id="testimonios" className="py-24 bg-white relative overflow-hidden">
+      {/* Decorative background elements */}
+      <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/4 w-96 h-96 bg-accent/5 rounded-full blur-3xl"></div>
+      <div className="absolute bottom-0 left-0 translate-y-1/2 -translate-x-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl"></div>
+
+      <div className="container mx-auto px-4 relative z-10">
+        <div className="text-center max-w-3xl mx-auto mb-16">
+          <span className="inline-block py-1 px-3 rounded-full bg-accent/10 text-accent font-semibold text-xs uppercase tracking-widest mb-4">
+            Testimonios Reales
+          </span>
+          <h2 className="text-primary text-3xl md:text-5xl font-bold mb-6">Lo que dicen nuestros clientes</h2>
+          <p className="text-text-muted text-lg">
+            La confianza de quienes ya eligieron G-Sid Auto Check es nuestra mejor carta de presentación.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-8 mb-16">
+          {reviews.map((review, idx) => (
+            <div 
+              key={idx} 
+              className="bg-white p-8 rounded-3xl shadow-[0_10px_40px_rgba(0,0,0,0.04)] border border-gray-100 flex flex-col hover:shadow-xl transition-all duration-300 group"
+            >
+              <div className="flex gap-1 mb-4">
+                {[...Array(review.rating)].map((_, i) => (
+                  <Star key={i} className="w-5 h-5 fill-accent text-accent" />
+                ))}
+              </div>
+              
+              <blockquote className="text-primary/80 italic mb-8 flex-grow leading-relaxed">
+                "{review.text}"
+              </blockquote>
+              
+              <div className="flex items-center justify-between pt-6 border-t border-gray-50">
+                <div>
+                  <p className="font-bold text-primary">{review.name}</p>
+                  <p className="text-xs text-text-muted">{review.platform} • {review.date}</p>
+                </div>
+                <div className="w-10 h-10 rounded-full bg-surface flex items-center justify-center text-accent/50 group-hover:text-accent transition-colors">
+                  {review.platform === "Google Maps" ? <Search className="w-5 h-5" /> : <MessageCircle className="w-5 h-5" />}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
+          <Link 
+            href="https://www.google.com/maps/place/G-Sid+Auto+Check/@-31.7868103,-60.4318665,17z/data=!4m8!3m7!1s0x95b44f5be877b5f5:0x32474fc9880d0d9b!8m2!3d-31.7868103!4d-60.4318665!9m1!1b1!16s%2Fg%2F11n48ryr0h?entry=ttu"
+            target="_blank"
+            className="flex items-center gap-2 text-primary font-bold hover:text-accent transition-colors group"
+          >
+            Ver todas las reseñas en Google
+            <ExternalLink className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+          </Link>
+          <div className="hidden sm:block w-px h-6 bg-gray-200"></div>
+          <Link 
+            href="https://wa.me/5493434659966"
+            target="_blank"
+            className="bg-primary text-white px-8 py-3 rounded-full font-bold hover:bg-primary-light transition-all shadow-lg hover:shadow-primary/20"
+          >
+            ¡Quiero agendar mi revisión!
+          </Link>
         </div>
       </div>
     </section>
